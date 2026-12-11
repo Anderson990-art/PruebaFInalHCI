@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciclo Urbano - Adultos Mayores (+50)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="theme-elderly">
+  <header class="main-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="avatar-profile" aria-label="Perfil de usuario">
+          <svg viewBox="0 0 24 24" class="icon-avatar" aria-hidden="true">
+            <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+          </svg>
+          <span class="user-greeting">Hola, Sr. Manuel</span>
+        </div>
+        <span class="app-title">Ciclo Urbano <span class="badge">Educa +50</span></span>
+      </div>
+      <button class="menu-hamburger" aria-label="Menú de opciones" aria-expanded="false" onclick="toggleMenu()">
+        <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
+          <path fill="currentColor" d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="nav-bar" id="mainNav" aria-label="Navegación entre segmentos">
+      <ul class="nav-list">
+        <li><a href="./index.html" class="nav-link active" aria-current="page">👵 Segmento 1: Adultos +50</a></li>
+        <li><a href="./segmento2.html" class="nav-link">🚛 Segmento 2: Solicitantes</a></li>
+        <li><a href="./segmento3.html" class="nav-link">🏢 Segmento 3: Administradores</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content-wrapper" id="mainContent">
+    <section class="accessibility-toolbar" aria-label="Herramientas de accesibilidad">
+      <div class="toolbar-box">
+        <span class="toolbar-label">Tamaño de botones y texto:</span>
+        <div class="btn-group">
+          <button onclick="changeFontSize(-2)" class="btn-tool" aria-label="Disminuir tamaño de botones y texto">A-</button>
+          <button onclick="changeFontSize(2)" class="btn-tool" aria-label="Aumentar tamaño de botones y texto">A+</button>
+          <button onclick="resetFontSize()" class="btn-tool secondary" aria-label="Restaurar tamaño normal">Restablecer</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-container elderly-grid">
+      <section class="main-column" aria-labelledby="heading-educa">
+        <div class="card card-hero">
+          <h1 id="heading-educa" class="section-title">¿Qué hacemos y en qué te beneficia?</h1>
+          
+          <div class="info-block">
+            <div class="block-icon">
+              <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="sub-title">¿Qué hacemos?</h2>
+              <p class="paragraph-large">Recolectamos materiales reciclables (plástico, papel, cartón, vidrio y aparatos electrónicos en desuso) directo en tu vecindario, evitando que camines largas distancias con peso.</p>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <div class="block-icon">
+              <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="sub-title">¿En qué te beneficia?</h2>
+              <p class="paragraph-large">Ganas puntos canjeables por rebajas en arbitrios municipales, contribuyes a un barrio más limpio, seguro y sin acumulaciones de basura, y recibes asistencia directa en la puerta de tu hogar.</p>
+            </div>
+          </div>
+        </div>
+
+        <section class="card card-ia" aria-labelledby="ia-title">
+          <div class="card-header-ai">
+            <div class="ai-badge">🤖 Asistente Virtual Inteligente (IA)</div>
+            <h2 id="ia-title" class="sub-title">Preguntas Frecuentes sobre Seguridad y Recojo</h2>
+          </div>
+          <p class="helper-text">Selecciona una pregunta para recibir una explicación clara y guiada por voz:</p>
+          
+          <div class="quick-questions">
+            <button onclick="askElderlyAI(1)" class="btn-faq">🔐 ¿Es seguro entregar mis cosas? ¿Cómo identifico al recolector?</button>
+            <button onclick="askElderlyAI(2)" class="btn-faq">📦 ¿Qué materiales sí se pueden entregar y cómo deben estar?</button>
+            <button onclick="askElderlyAI(3)" class="btn-faq">👵 ¿Me ayudan si no puedo cargar bolsas pesadas?</button>
+          </div>
+
+          <div id="ai-response-box" class="ai-box-result hidden" role="status" aria-live="polite">
+            <div class="ai-box-header">
+              <strong>Respuesta de la IA:</strong>
+              <button onclick="speakResponse()" class="btn-audio" aria-label="Escuchar respuesta en audio">
+                🔊 Escuchar respuesta
+              </button>
+            </div>
+            <p id="ai-text-output" class="ai-speech-text"></p>
+            <div class="ai-control-footer">
+              <span class="ai-reasoning">💡 <em>Explicación simple: El recolector asignado siempre lleva chaleco verde y credencial oficial municipal verificable.</em></span>
+            </div>
+          </div>
+        </section>
+      </main-column>
+
+      <aside class="sidebar-column" aria-label="Información de usuario y herramientas">
+        <section class="card sidebar-card" aria-labelledby="sidebar-user-title">
+          <h2 id="sidebar-user-title" class="sidebar-heading">Información del Usuario</h2>
+          <ul class="user-info-list">
+            <li><strong>Nombre:</strong> Manuel Sotomayor</li>
+            <li><strong>Edad:</strong> 64 años</li>
+            <li><strong>Dirección:</strong> Av. San Martín 452, Bloque B</li>
+            <li><strong>Zona:</strong> Sector 3 - Urb. El Sol</li>
+            <li><strong>Beneficios acumulados:</strong> 350 puntos (15% descuento arbitrios)</li>
+            <li><strong>Estado:</strong> Activo / Recolector asignado</li>
+          </ul>
+        </section>
+
+        <section class="card sidebar-card" aria-labelledby="sidebar-lang-title">
+          <h2 id="sidebar-lang-title" class="sidebar-heading">Cambiar Lengua Originaria</h2>
+          <p class="helper-text">Haga clic si prefiere leer la guía en su idioma natal:</p>
+          <div class="lang-switcher">
+            <button onclick="toggleQuechua(true)" class="btn-lang" id="btn-quechua">🇵🇪 Runasimi / Quechua</button>
+            <button onclick="toggleQuechua(false)" class="btn-lang secondary hidden" id="btn-castellano">Volver a Castellano</button>
+          </div>
+          <p id="quechua-alert" class="quechua-translation hidden" role="status">
+            <strong>Chaymanta:</strong> "Allinllachu tayta/mama. Kaypi yanapakuq kanki reciclanapaq. Punchawkunapi hamunqaku."
+          </p>
+        </section>
+
+        <section class="card sidebar-card highlight-card" aria-labelledby="sidebar-guide-title">
+          <h2 id="sidebar-guide-title" class="sidebar-heading">Guía Rápida de Uso</h2>
+          <ol class="step-guide">
+            <li><strong>Paso 1:</strong> Reúna sus botellas, periódicos o cartón en una bolsa o caja.</li>
+            <li><strong>Paso 2:</strong> Pida el recojo o pregunte a la IA aquí abajo si tiene dudas.</li>
+            <li><strong>Paso 3:</strong> Espere en casa al recolector autorizado con chaleco verde oficial.</li>
+          </ol>
+          <button onclick="openTutorial()" class="btn-primary btn-full">📖 Ver Guía Visual Completa</button>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <p>© 2026 Ciclo Urbano - Human-Centered Design (Curso 1ASI0784). Examen Final Parte II.</p>
+  </footer>
+
+  <div id="tutorial-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <h2 id="modal-title">Guía de Uso Paso a Paso</h2>
+      <p>Bienvenido. Esta aplicación fue diseñada pensando en su comodidad:</p>
+      <ul class="tutorial-list">
+        <li>Botones grandes arriba para aumentar el tamaño de letra si lo necesita (A+ / A-).</li>
+        <li>La IA responde sus preguntas de seguridad haciendo un solo clic.</li>
+        <li>Puede cambiar el idioma a Quechua si lo prefiere.</li>
+      </ul>
+      <button onclick="closeTutorial()" class="btn-primary">Entendido, cerrar guía</button>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

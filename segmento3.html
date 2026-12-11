@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciclo Urbano - Panel de Administradores</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="theme-admin">
+  <header class="main-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="avatar-profile" aria-label="Perfil de usuario">
+          <svg viewBox="0 0 24 24" class="icon-avatar" aria-hidden="true">
+            <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+          </svg>
+          <span class="user-greeting">Administrador: Ing. Carlos R.</span>
+        </div>
+        <span class="app-title">Ciclo Urbano <span class="badge badge-admin">Admin Centro</span></span>
+      </div>
+      <button class="menu-hamburger" aria-label="Menú de opciones" aria-expanded="false" onclick="toggleMenu()">
+        <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
+          <path fill="currentColor" d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="nav-bar" id="mainNav" aria-label="Navegación entre segmentos">
+      <ul class="nav-list">
+        <li><a href="./index.html" class="nav-link">👵 Segmento 1: Adultos +50</a></li>
+        <li><a href="./segmento2.html" class="nav-link">🚛 Segmento 2: Solicitantes</a></li>
+        <li><a href="./segmento3.html" class="nav-link active" aria-current="page">🏢 Segmento 3: Administradores</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content-wrapper">
+    <div id="status-toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <div class="admin-top-grid">
+      <section class="card map-card" aria-labelledby="map-title">
+        <div class="card-header-flex">
+          <h1 id="map-title" class="section-title">Mapeo de la Zona y Puntos de Recogida</h1>
+          <div class="zone-selector-box">
+            <label for="zone-filter" class="sr-only">Filtrar por Zona:</label>
+            <select id="zone-filter" class="form-control inline-select" onchange="updateZoneMap()">
+              <option value="Sector 3 - El Sol">📍 Sector 3 - Urb. El Sol (Observando actualmente)</option>
+              <option value="Sector 1 - Las Brisas">📍 Sector 1 - Las Brisas</option>
+              <option value="Sector 2 - Casco Urbano">📍 Sector 2 - Casco Urbano</option>
+              <option value="Sector 4 - Industrial">📍 Sector 4 - Industrial</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="map-container">
+          <svg viewBox="0 0 600 280" class="svg-map" id="interactive-map" aria-label="Mapa de puntos de recogida">
+            <rect width="600" height="280" fill="#e8f5e9" rx="8"/>
+            <path d="M20 60 Q 150 50 300 70 T 580 80 M40 220 Q 200 240 400 210 T 560 220 M120 20 L 140 260 M350 20 L 320 260" stroke="#a5d6a7" stroke-width="6" fill="none"/>
+            <path d="M20 60 Q 150 50 300 70 T 580 80 M40 220 Q 200 240 400 210 T 560 220 M120 20 L 140 260 M350 20 L 320 260" stroke="#81c784" stroke-width="2" fill="none"/>
+            
+            <g class="map-point" onclick="selectPoint('Punto A - Av. San Martín 452', 'Plástico y Cartón', 'Completado - Recogido')" tabindex="0" role="button" aria-label="Punto A, Plástico y Cartón, Completado">
+              <circle cx="140" cy="65" r="14" fill="#2d6a4f"/>
+              <circle cx="140" cy="65" r="6" fill="#fff"/>
+              <text x="140" y="93" text-anchor="middle" font-size="10" font-weight="bold" fill="#1b4332">Pto A (Recogido)</text>
+            </g>
+
+            <g class="map-point" onclick="selectPoint('Punto B - Jr. Los Aromas 120', 'Vidrio y Metales', 'Pendiente - En Ruta')" tabindex="0" role="button" aria-label="Punto B, Vidrio y Metales, Pendiente">
+              <circle cx="340" cy="110" r="14" fill="#e65100"/>
+              <circle cx="340" cy="110" r="6" fill="#fff"/>
+              <text x="340" y="138" text-anchor="middle" font-size="10" font-weight="bold" fill="#e65100">Pto B (Pendiente)</text>
+            </g>
+
+            <g class="map-point" onclick="selectPoint('Punto C - Calle Las Margaritas 301', 'RAEE / Electrónicos', 'En Proceso - Camión #4')", tabindex="0" role="button" aria-label="Punto C, Aparatos Electrónicos, En Proceso">
+              <circle cx="480" cy="190" r="14" fill="#1565c0"/>
+              <circle cx="480" cy="190" r="6" fill="#fff"/>
+              <text x="480" y="218" text-anchor="middle" font-size="10" font-weight="bold" fill="#1565c0">Pto C (En Proceso)</text>
+            </g>
+
+            <text x="25" y="25" font-size="12" font-weight="bold" fill="#2d6a4f">🗺️ Visualización: <tspan id="map-current-zone">Sector 3 - El Sol</tspan></text>
+            <text x="490" y="25" font-size="10" fill="#2d6a4f">Haz clic en un punto para ver estado</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="card status-card" aria-labelledby="status-title">
+        <h2 id="status-title" class="sub-title">Estado del Punto de Recogida Seleccionado</h2>
+        <div id="point-details-box" class="point-details">
+          <div class="detail-row">
+            <span class="detail-label">Punto Actual:</span>
+            <span class="detail-value" id="det-name">Punto B - Jr. Los Aromas 120</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Tipo de Residuos:</span>
+            <span class="detail-value" id="det-type">Vidrio y Metales</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Estado de Recojo:</span>
+            <span class="detail-value status-badge badge-warning" id="det-status">Pendiente - En Ruta</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Operario Asignado:</span>
+            <span class="detail-value">M. Castro (Camión #14)</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Volumen Estimado:</span>
+            <span class="detail-value">~35 kg</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="admin-bottom-grid">
+      <section class="card complaints-card" aria-labelledby="complaints-title">
+        <h2 id="complaints-title" class="sub-title">Historial de Reclamos por Incidencias de Recogida</h2>
+        <p class="helper-text">Registro auditado de reportes de vecinos sobre horarios, demoras o no recolección:</p>
+        <div class="table-container">
+          <table class="complaints-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Vecino / Dirección</th>
+                <th>Motivo del Reclamo</th>
+                <th>Estado</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="complaints-tbody">
+              <tr>
+                <td>#REC-204</td>
+                <td>Juana Pérez (Los Sauces 120)</td>
+                <td>Camión no pasó en horario matutino</td>
+                <td><span class="badge badge-danger">Abierto</span></td>
+                <td><button onclick="resolveComplaint('REC-204')" class="btn-sm btn-primary">Atender</button></td>
+              </tr>
+              <tr>
+                <td>#REC-203</td>
+                <td>Pedro Alva (Av. Libertad 340)</td>
+                <td>Retraso de más de 2 horas en RAEE</td>
+                <td><span class="badge badge-warning">En Proceso</span></td>
+                <td><button onclick="resolveComplaint('REC-203')" class="btn-sm btn-primary">Atender</button></td>
+              </tr>
+              <tr>
+                <td>#REC-202</td>
+                <td>Clara Mendoza (Jr. Puno 502)</td>
+                <td>Dificultad de recojo bolsa pesada (+50)</td>
+                <td><span class="badge badge-success">Resuelto</span></td>
+                <td><span class="text-muted">Finalizado</span></td>
+              </tr>
+            </tbody>
+          </table>
